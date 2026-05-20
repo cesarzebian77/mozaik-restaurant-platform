@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mozaik Restaurant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<script>
+function getLocation() {
+    if (!navigator.geolocation) {
+        alert("Geolocation is not supported by your browser.");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(function(position) {
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+
+        const locationLink = `https://www.google.com/maps?q=${latitude},${longitude}`;
+
+        document.getElementById("address").value = locationLink;
+    }, function() {
+        alert("Could not get your location. Please allow location access.");
+    });
+}
+</script>
+<script>
+function showLoading(button){
+    button.innerText = "Sending...";
+    button.classList.add("loading");
+
+    setTimeout(function(){
+        button.disabled = true;
+    }, 100);
+}
+</script>
+<body>
+<section class="contact-section" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <div class="contact-buttons">
+
+        <a
+            href="tel:+9613682218"
+            class="contact-button"
+        >
+            📞 Call Us
+        </a>
+
+        <a
+            href="https://wa.me/9613682218"
+            target="_blank"
+            class="contact-button"
+        >
+            💬 WhatsApp
+        </a>
+
+        <a
+            href="https://instagram.com/mozaik.lb"
+            target="_blank"
+            class="contact-button"
+        >
+            📸 Instagram
+        </a>
+
+        <a
+            href="mailto:mozaiklb1@gmail.com"
+            class="contact-button"
+        >
+            ✉️ Email
+        </a>
+
+    </div>
+
+</section>
+<nav>
+    <div>
+        <a href="#">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="/reservation">Reserve</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <img
+    src="{{ url_for('static', filename='images/logo.png') }}"
+    alt="Mozaik Logo"
+    class="hero-logo"
+>
+    <h2>Authentic Lebanese Dining</h2>
+
+    <p>
+        Traditional and international cuisine in a cozy atmosphere.
+    </p>
+
+<a href="#menu" class="order-button">
+    Order Now
+</a>
+</header>
+<section class="cart-section">
+    <h2>Your Cart</h2>
+
+    {% if cart %}
+
+        {% for item in cart %}
+            <div class="cart-item">
+
+    <div>
+        <h4>{{ item.name }}</h4>
+
+        <div class="quantity-controls">
+
+            <a href="/decrease/{{ item.id }}">-</a>
+
+            <span>{{ item.quantity }}</span>
+
+            <a href="/increase/{{ item.id }}">+</a>
+
+        </div>
+    </div>
+
+    <strong>
+        ${{ item.price * item.quantity }}
+    </strong>
+
+</div>
+        {% endfor %}
+
+        <h3>Total: ${{ total }}</h3>
+
+    {% else %}
+
+        <p>Your cart is empty.</p>
+
+    {% endif %}
+</section>
+
+<section id="menu" class="menu-section">
+    <section class="checkout-section">
+
+    <h2>Checkout</h2>
+
+    <form method="POST" action="/checkout" class="checkout-form">
+
+        <input
+            type="text"
+            name="customer_name"
+            placeholder="Your Name"
+            required
+        >
+
+        <input
+    type="tel"
+    name="phone"
+    placeholder="+961XXXXXXXX"
+    pattern="^\+961[0-9]{7,8}$"
+    title="Phone number must start with +961 and be complete"
+    required
+>
+
+<input
+    type="text"
+    id="address"
+    name="address"
+    placeholder="Delivery Address or Location Link"
+    required
+>
+
+<button type="button" onclick="getLocation()" class="location-button">
+    Use My Location
+</button>
+
+<button type="submit" onclick="showLoading(this)">
+    Place Order
+</button>
+
+    </form>
+
+</section>
+
+    <h2>Our Menu</h2>
+    <div class="category-buttons">
+
+    {% for category in categories %}
+
+        <a href="#{{ category|replace(' ', '-') }}">
+            {{ category }}
+        </a>
+
+    {% endfor %}
+
+</div>
+
+    {% set categories = [] %}
+
+{% for item in menu_items %}
+    {% if item.category not in categories %}
+        {% set _ = categories.append(item.category) %}
+    {% endif %}
+{% endfor %}
+
+<div class="category-buttons">
+
+    {% for category in categories %}
+
+        <a href="#{{ category|replace(' ', '-') }}">
+            {{ category }}
+        </a>
+
+    {% endfor %}
+
+</div>
+
+{% for category in categories %}
+
+<h3 id="{{ category|replace(' ', '-') }}" class="category-title">
+    {{ category }}
+</h3>
+
+<div class="menu-grid">
+
+    {% for item in menu_items %}
+
+        {% if item.category == category %}
+
+        <div class="menu-card">
+
+            <h3>{{ item.name }}</h3>
+
+            {% if item.description %}
+                <p>{{ item.description }}</p>
+            {% endif %}
+
+            <p class="price">${{ item.price }}</p>
+<form action="/add-to-cart" method="POST">
+    <input type="hidden" name="item_id" value="{{ item.id }}">
+    <button class="add-button" type="submit">
+        Add To Cart
+    </button>
+</form>
+
+        </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+</div>
+
+{% endfor %}
+    </div>
+
+</section>
+<footer class="footer">
+
+    <h3>Mozaik Lebanese Bistro</h3>
+
+    <p>Main Street, El Semkanieh</p>
+
+    <p>Open Daily — From 10 AM till 2 AM</p>
+
+    <p>📞 +961 03 682 218</p>
+
+    <p>© 2026 Mozaik Restaurant. All rights reserved.</p>
+
+</footer>
+</body>
+</html>

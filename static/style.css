@@ -1,0 +1,494 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#3E2723;
+    color:#F5E6CC;
+}
+
+/* NAVBAR */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 8%;
+    background:#2D1B16;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+    border-radius:50%;
+}
+
+nav a{
+    color:#F5E6CC;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#C89B3C;
+}
+
+/* HERO */
+
+.hero{
+    min-height:80vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 8%;
+    background:
+        linear-gradient(rgba(62,39,35,0.72), rgba(45,27,22,0.9)),
+        url('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1400&q=80');
+    background-size:cover;
+    background-position:center;
+}
+
+.hero h2{
+    font-size:64px;
+    margin-bottom:20px;
+    color:#F5E6CC;
+}
+
+.hero p{
+    font-size:20px;
+    max-width:700px;
+    margin-bottom:30px;
+    color:#E8D6B8;
+}
+
+.order-button{
+    display:inline-block;
+    padding:14px 30px;
+    border-radius:999px;
+    background:#8B1E1E;
+    color:#F5E6CC;
+    font-weight:bold;
+    text-decoration:none;
+    margin-top:20px;
+    border:2px solid #C89B3C;
+}
+
+.order-button:hover{
+    background:#A52A2A;
+}
+
+/* CART */
+
+.cart-section{
+    padding:50px 8%;
+    background:#4E342E;
+    border-top:1px solid rgba(245,230,204,0.15);
+    border-bottom:1px solid rgba(245,230,204,0.15);
+}
+
+.cart-section h2{
+    font-size:36px;
+    margin-bottom:25px;
+    color:#C89B3C;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    padding:16px 0;
+    border-bottom:1px solid rgba(245,230,204,0.15);
+}
+
+.cart-item h4{
+    color:#F5E6CC;
+}
+
+.cart-item strong{
+    color:#C89B3C;
+}
+
+.quantity-controls{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:10px;
+}
+
+.quantity-controls a{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:#8B1E1E;
+    color:#F5E6CC;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    font-weight:bold;
+    border:1px solid #C89B3C;
+}
+
+.quantity-controls a:hover{
+    background:#A52A2A;
+}
+
+/* CHECKOUT */
+
+.checkout-section{
+    padding:60px 8%;
+    background:#3E2723;
+}
+
+.checkout-section h2{
+    font-size:36px;
+    margin-bottom:25px;
+    color:#C89B3C;
+}
+
+.checkout-form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    max-width:600px;
+}
+
+.checkout-form input,
+.checkout-form textarea{
+    padding:15px;
+    border-radius:12px;
+    border:1px solid rgba(245,230,204,0.25);
+    background:#2D1B16;
+    color:#F5E6CC;
+    font-size:16px;
+}
+
+.checkout-form input::placeholder,
+.checkout-form textarea::placeholder{
+    color:#CDBA9B;
+}
+
+.checkout-form button{
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#8B1E1E;
+    color:#F5E6CC;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:16px;
+    border:2px solid #C89B3C;
+}
+
+.checkout-form button:hover{
+    background:#A52A2A;
+}
+
+/* MENU */
+
+.menu-section{
+    padding:80px 8%;
+    background:#3E2723;
+}
+
+.menu-section h2{
+    font-size:46px;
+    margin-bottom:35px;
+    color:#C89B3C;
+}
+
+.category-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:45px;
+}
+
+.category-buttons a{
+    background:#4E342E;
+    color:#F5E6CC;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:999px;
+    border:1px solid rgba(245,230,204,0.2);
+    font-weight:bold;
+}
+
+.category-buttons a:hover{
+    background:#8B1E1E;
+    border-color:#C89B3C;
+}
+
+.category-title{
+    font-size:42px;
+    margin-top:75px;
+    margin-bottom:30px;
+    color:#C89B3C;
+    border-bottom:2px solid rgba(245,230,204,0.15);
+    padding-bottom:12px;
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:22px;
+}
+
+.menu-card{
+    background:#4E342E;
+    padding:24px;
+    border-radius:20px;
+    border:1px solid rgba(245,230,204,0.12);
+    min-height:210px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.menu-card h3{
+    margin-bottom:10px;
+    color:#F5E6CC;
+    font-size:22px;
+}
+
+.menu-card p{
+    color:#E8D6B8;
+    margin-bottom:10px;
+}
+
+.price{
+    margin-top:15px;
+    font-size:21px;
+    font-weight:bold;
+    color:#C89B3C !important;
+}
+
+.add-button{
+    margin-top:15px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#8B1E1E;
+    color:#F5E6CC;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+    border:1px solid #C89B3C;
+}
+
+.add-button:hover{
+    transform:scale(1.03);
+    background:#A52A2A;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav a{
+        margin-left:10px;
+        margin-right:10px;
+    }
+
+    .logo{
+        width:80px;
+        height:80px;
+    }
+
+    .hero h2{
+        font-size:42px;
+    }
+
+    .hero p{
+        font-size:17px;
+    }
+
+    .menu-section h2,
+    .cart-section h2,
+    .checkout-section h2{
+        font-size:34px;
+    }
+
+    .category-title{
+        font-size:32px;
+    }
+
+    .cart-item{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+.contact-section{
+    padding:80px 8%;
+    background:#2D1B16;
+    text-align:center;
+}
+
+.contact-section h2{
+    font-size:42px;
+    color:#C89B3C;
+    margin-bottom:35px;
+}
+
+.contact-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.contact-button{
+    padding:16px 28px;
+    background:#8B1E1E;
+    color:#F5E6CC;
+    text-decoration:none;
+    border-radius:14px;
+    font-weight:bold;
+    border:2px solid #C89B3C;
+    transition:0.2s;
+}
+
+.contact-button:hover{
+    background:#A52A2A;
+    transform:scale(1.05);
+}
+.admin-section{
+    padding:60px 8%;
+    background:#3E2723;
+    min-height:100vh;
+}
+
+.admin-section h1{
+    color:#C89B3C;
+    font-size:42px;
+    margin-bottom:30px;
+}
+
+.admin-card{
+    background:#4E342E;
+    padding:25px;
+    border-radius:20px;
+    border:1px solid rgba(245,230,204,0.15);
+    margin-top:25px;
+}
+
+.admin-card h2,
+.admin-card h3{
+    color:#C89B3C;
+    margin-bottom:10px;
+}
+
+.admin-card p{
+    margin-bottom:8px;
+}
+.reservation-section{
+    padding:80px 8%;
+    background:#4E342E;
+}
+
+.reservation-section h2{
+    font-size:42px;
+    color:#C89B3C;
+    margin-bottom:30px;
+}
+
+.reservation-form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    max-width:600px;
+}
+
+.reservation-form input{
+    padding:15px;
+    border-radius:12px;
+    border:1px solid rgba(245,230,204,0.25);
+    background:#2D1B16;
+    color:#F5E6CC;
+    font-size:16px;
+}
+
+.reservation-form button{
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#8B1E1E;
+    color:#F5E6CC;
+    font-weight:bold;
+    cursor:pointer;
+    border:2px solid #C89B3C;
+}
+.reservation-page{
+    min-height:100vh;
+    padding:80px 8%;
+    background:#3E2723;
+}
+
+.reservation-page h1{
+    font-size:48px;
+    color:#C89B3C;
+    margin-bottom:35px;
+}
+.location-button{
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#C89B3C;
+    color:#2D1B16;
+    font-weight:bold;
+    cursor:pointer;
+}
+.logo{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+    border-radius:50%;
+}
+.hero-logo{
+    width:220px;
+    height:220px;
+    object-fit:contain;
+    margin-bottom:25px;
+
+    filter:
+        drop-shadow(0 0 20px rgba(0,0,0,0.35));
+}
+.footer{
+    padding:40px 8%;
+    background:#1F120E;
+    text-align:center;
+    color:#CDBA9B;
+}
+
+.footer h3{
+    color:#C89B3C;
+    margin-bottom:15px;
+}
+
+.footer p{
+    margin-bottom:8px;
+}
+.loading{
+    opacity:0.6;
+    cursor:not-allowed;
+}

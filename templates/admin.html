@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mozaik Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<section class="admin-section">
+    <h1>Mozaik Admin Dashboard</h1>
+
+    <a href="/" class="order-button">Back to Website</a>
+
+    {% if orders %}
+        {% for order in orders %}
+            <div class="admin-card">
+                <h2>{{ order.customer_name }}</h2>
+                <p><strong>Phone:</strong> {{ order.phone }}</p>
+                <p><strong>Address:</strong> {{ order.address }}</p>
+                <p><strong>Status:</strong> {{ order.status }}</p>
+
+                {% for item in order["items"] %}
+    <p>{{ item.name }} x {{ item.quantity }} — ${{ item.price * item.quantity }}</p>
+{% endfor %}
+
+                <h3>Total: ${{ order.total }}</h3>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No orders yet.</p>
+    {% endif %}
+</section>
+
+</body>
+</html>
